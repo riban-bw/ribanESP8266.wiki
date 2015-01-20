@@ -1,5 +1,3 @@
-#GPI Documentation
-
 **`void gpiSetMode(uint8_t nPin, GPI_MODE_TYPE nMode);
 `**
 

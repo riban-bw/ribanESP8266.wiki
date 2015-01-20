@@ -1,4 +1,3 @@
-#ESP Documentation
 **`static uint32_t ICACHE_FLASH_ATTR readReg(uint32_t nRegister)
 `**
 
