@@ -1,4 +1,4 @@
-#Home
+#Introduction
 ribanESP8266 is a library that provides simple access to Espressif ESP8266 micro-controller hardware. It is based on the Espressif IOT RTOS SDK but removes the heavy dependency on cascaded pre-processor define statements which some integrated design environments do not handle well.
 
 #How to use
