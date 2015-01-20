@@ -12,6 +12,6 @@ The header files have javadoc style documentation describing each function. This
 
 [General Purpose Interface (GPI)](GPI Documentation)
 
-[Universal Asyncronous Receive Transmit (UART)](UART Documentation)
+[Universal Asynchronous Receive Transmit (UART)](UART Documentation)
 
-[General Purpose Interface (GPI)](GPI_DOC)
+[Hardware register manipulation and miscellaneous functions](ESP Documentation)
