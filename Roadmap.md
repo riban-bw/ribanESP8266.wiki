@@ -1,6 +1,8 @@
 The plan is to have all hardware elements of the ESP8266 accessible via this library. This may take some time due to the quantity of code to write and the lack of full documentation from Espressif. Below are listed the tasks to complete this goal.
 
-* Build system - complete
+* Build system
+ * Makefile based build - complete
+ * Automatically document functions in wiki - complete
 * GPI digital input and output - in progress
  * Digital Inputs - complete
  * Enable / disable internal pull-up resistor - complete
