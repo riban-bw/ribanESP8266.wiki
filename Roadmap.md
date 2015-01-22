@@ -3,6 +3,7 @@ The plan is to have all hardware elements of the ESP8266 accessible via this lib
 * Build system
  * Makefile based build - complete
  * Automatically document functions in wiki - complete
+ * Build modular library, allowing reduction of code size in end application - not started
 * GPI digital input and output - in progress
  * Digital Inputs - complete
  * Enable / disable internal pull-up resistor - complete
