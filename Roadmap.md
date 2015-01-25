@@ -30,3 +30,14 @@ The plan is to have all hardware elements of the ESP8266 accessible via this lib
  * SDIO - not started
  * SPI - not started
  * I2C - not started
+* Real Time Clock - not started
+
+The roadmap is a list of elements that I discover and think should be implemented. The rate at which these get implemented is dependent on availability of effort, requirement in projects and enthusiasm. The elements that I am currently working on for current or pending projects are:
+
+* GPI
+* Analogue input
+* RTC
+* DS18B20 1-wire temperature sensor (will need software driver)
+* Wifi
+
+

@@ -1,4 +1,4 @@
-**`static uint32_t ICACHE_FLASH_ATTR readReg(uint32_t nRegister)
+**`uint32_t readReg(uint32_t nRegister);
 `**
 
 Read from a register
@@ -15,7 +15,7 @@ Read from a register
 
 
 ***
-**`static void ICACHE_FLASH_ATTR writeReg(uint32_t nRegister, uint32_t nValue)
+**`void writeReg(uint32_t nRegister, uint32_t nValue);
 `**
 
 Write to a value to a register
@@ -29,7 +29,7 @@ Write to a value to a register
 
 
 ***
-**`static void ICACHE_FLASH_ATTR clearRegBits(uint32_t nRegister, uint32_t nMask)
+**`void clearRegBits(uint32_t nRegister, uint32_t nMask);
 `**
 
 Clear bits within register
@@ -42,11 +42,11 @@ Clear bits within register
 >**nMask** Bitwise mask of bits to clear
 
 
-Set bits in nMask that should be cleared
+Set bits in nMask that should be cleared - other bits are unchanged
 
 
 ***
-**`static void ICACHE_FLASH_ATTR setRegBits(uint32_t nRegister, uint32_t nMask)
+**`void setRegBits(uint32_t nRegister, uint32_t nMask);
 `**
 
 Set bits within register
@@ -59,11 +59,53 @@ Set bits within register
 >**nMask** Bitwise mask of bits to set
 
 
-Set bits in nMask that should be set
+Set bits in nMask that should be set - other bits are unchanged
 
 
 ***
-**`static void ICACHE_FLASH_ATTR selectFunction(uint32_t nRegister, uint32_t nFunction)
+**`void setRegBitsShifted(uint32_t nRegister, uint32_t nValue, uint32_t nMask, uint8_t nShift);
+`**
+
+Set a range of bits within a register
+
+
+**Parameters**
+
+>**nRegister** The register to modify
+
+>**nValue** The value of the bits to set, right justified
+
+>**nMask** Bitwise mask of the bits to modify, right justified, i.e. presented as LSBs
+
+>**nShift** How far left to shift the mask and value
+
+
+This function takes a value, shifts it by a specified number of bits and sets that range within a register
+
+
+***
+**`uint32_t getRegBitsShifted(uint32_t nRegister, uint32_t nMask, uint8_t nShift);
+`**
+
+Get a range of bits within a register
+
+
+**Parameters**
+
+>**nRegister** Register to extract bits from
+
+>**nMask** Bitwise mask of the bits to modify, right justified, i.e. presented as LSBs
+
+>**nShift** How far left to shift the mask and value
+
+
+**Returns**
+
+><i>uint32_t</i> Extracted value shifted to baseband
+
+
+***
+**`void selectFunction(uint32_t nRegister, uint32_t nFunction);
 `**
 
 Select an I/O mux register function
@@ -74,6 +116,30 @@ Select an I/O mux register function
 >**nRegister** I/O mux register
 
 >**nFunction** Function to select
+
+
+***
+**`void enableInterrupts(uint8_t nType);
+`**
+
+Enable interrupts
+
+
+**Parameters**
+
+>**nType** The interrupt type to enable
+
+
+***
+**`void disableInterrupts(uint8_t nType);
+`**
+
+Disable interrupts
+
+
+**Parameters**
+
+>**nType** The interrupt type to disable
 
 
 ***
