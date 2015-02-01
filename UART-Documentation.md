@@ -302,7 +302,7 @@ Set threshold for receive buffer full interrupt to trigger
 
 >**nUart** UART number (0 | 1)
 
->**nThreshold** Quantity of free bytes in buffer to trigger event
+>**nThreshold** Quantity of bytes in buffer to trigger event
 
 
 ***

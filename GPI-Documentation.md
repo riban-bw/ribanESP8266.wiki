@@ -8,11 +8,15 @@ Configure the mode of a GPI pin
 
 >**nPin** Index of the GPI pin
 
->**nMode** Mode to set (GPIO_MODE_INPUT | GPIO_MODE_OUTPUT_OD | GPIO_MODE_OUTPUT | GPIO_MODE_OUTPUT_PWM)
+>**nMode** Mode to set (see GPI_MODE_TYPE)
 
+
+**TODO**
+
+GPI_MODE_INPUT_PULLDOWN does not work. Reported to Espressif on github issue #16
 
 ***
-**`void gpiSetInterrupt(uint32_t nPin, GPI_INT_TYPE nType);
+**`void gpiSetInterrupt(uint8_t nPin, GPI_INT_TYPE nType);
 `**
 
 Set the interrupt type for a GPI pin
@@ -22,7 +26,7 @@ Set the interrupt type for a GPI pin
 
 >**nPin** GPI pin to configure
 
->**nType** Interrupt type (GPI_INTR_DISABLE | GPI_INTR_POSEDGE | GPI_INTR_NEGEDGE | GPI_INTR_ANYEGDE | GPI_INTR_LOLEVEL | GPI_INTR_HILEVEL)
+>**nType** Interrupt type (see GPI_INT_TYPE)
 
 
 **TODO**
@@ -30,7 +34,7 @@ Set the interrupt type for a GPI pin
 Should gpiSetInterrupt be renamed to avoid ambiguity with configuring the overall interrupt mechanism and handlers?
 
 ***
-**`bool gpiRead(uint8 nPin);
+**`bool gpiRead(uint8_t nPin);
 `**
 
 Read a GPI input value
@@ -55,11 +59,11 @@ Get the value of all GPI input pins
 
 **Returns**
 
-><i>uint32</i> Value of all GPI inputs presented as bitwise flags
+><i>uint32</i> Value of all GPI inputs and strapping bits (?) presented as bitwise flags
 
 
 ***
-**`void gpiWrite(uint8 nPin, bool bValue);
+**`void gpiWrite(uint32_t nPin, bool bValue);
 `**
 
 Set a GPI output value
@@ -76,7 +80,7 @@ Set pin to output mode before calling this function
 
 
 ***
-**`void gpiEnablePullup(uint8 nPin);
+**`void gpiEnablePullup(uint8_t nPin);
 `**
 
 Enable internal pull-up resistor
@@ -92,7 +96,7 @@ Enable internal pull-up resistor
 Do we require the ability to change the pull-up resistor configuration separate to configuring the pin mode?
 
 ***
-**`void gpiDisablePullup(uint8 nPin);
+**`void gpiDisablePullup(uint8_t nPin);
 `**
 
 Disable internal pull-up resistor
@@ -108,26 +112,7 @@ Disable internal pull-up resistor
 Do we require the ability to change the pull-up resistor configuration separate to configuring the pin mode?
 
 ***
-**`void gpiSelectBank(uint8_t nPin);
-`**
-
-Select GPI bank
-
-
-**Parameters**
-
->**nPin** GPI pin to select bank for
-
-
-Used internally by GPI driver
-
-
-**TODO**
-
-Should this be more generic - outside GPI driver?
-
-***
-**`void gpiRegisterIntHandler(void *pFunction);
+**`void gpiSetInterruptHandler(void *pFunction);
 `**
 
 Register an event handler for GPI interrupts
@@ -144,10 +129,15 @@ Handler accepts one argument: uint32_t which is a bitwise mask of pending GPI in
 
 
 ***
-**`void gpiAckInt();
+**`void gpiAckInt(uint8_t nPin);
 `**
 
 Acknowledge interrupt
+
+
+**Parameters**
+
+>**nPin** The pin whose interrupt to acknowledge
 
 
 Must call this function after a GPI interrupt before further GPI interrupts will occur
@@ -166,31 +156,34 @@ Gets pending GPI interrupts
 
 
 ***
-**`void gpiEnableWakeOnInt(uint32_t nPin, GPI_INT_TYPE nState);
+**`void gpiEnableWakeOnInt(uint8_t nPin);
 `**
 
-Enable wake on a GPI interrupt
+Enable wake-up on a GPI interrupt
+
+
+**Parameters**
+
+>**nPin** Index of GPI pin to trigger wake-up
+
+
+Only high level and low level interrupts can be used for wake-up
+
+
+***
+**`void gpiDisableWakeOnInt(uint8_t nPin);
+`**
+
+Disable wake-up on a GPI interrupt
 
 
 **Parameters**
 
 >**nPin** Index of GPI pin
 
->**nState** Interrupt state (GPI_INTR_LOLEVEL | GPI_INTR_HILEVEL)
-
-
-Only high level and low level interrupts can be used for wakeup
-
 
 ***
-**`void gpiDisableWakeOnInt();
-`**
-
-Disable wake on GPI interrupt
-
-
-***
-**`void gpiSetPwm(uint32_t nPin, uint16_t nFreq, uint8_t nWidth);
+**`void gpiSetPwm(uint8_t nPin, uint16_t nFreq, uint8_t nWidth);
 `**
 
 Set the PWM output value
@@ -203,6 +196,18 @@ Set the PWM output value
 >**nFreq** PWM frequency
 
 >**nWidth** PWM width
+
+
+***
+**`void gpiSetPwmPeriod(uint8_t nPeriod);
+`**
+
+Set the PWM period
+
+
+**Parameters**
+
+>**nPeriod** Period of PWM
 
 
 ***

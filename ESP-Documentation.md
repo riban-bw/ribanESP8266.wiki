@@ -105,17 +105,17 @@ Get a range of bits within a register
 
 
 ***
-**`void selectFunction(uint32_t nRegister, uint32_t nFunction);
+**`void setPinFunction(uint8_t nPin, uint32_t nFunction);
 `**
 
-Select an I/O mux register function
+Set the function / mode for a input / output pin
 
 
 **Parameters**
 
->**nRegister** I/O mux register
+>**nPin** Input /output pin
 
->**nFunction** Function to select
+>**nFunction** Function (or mode) to select for pin
 
 
 ***
