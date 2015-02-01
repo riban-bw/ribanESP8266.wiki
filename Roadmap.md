@@ -8,12 +8,12 @@ The plan is to have all hardware elements of the ESP8266 accessible via this lib
  * Digital Inputs - complete
  * Enable / disable internal pull-up resistor - complete
  * Enable / disable internal pull-down resistor - complete
- * Configure interrupts - not started
+ * Configure interrupts - in progress
  * Digital Output - in progress
   * Open drain or push-pull - complete
   * Sigma-delta PWM - no started
-* Analogue input - not started
-* UART control - initial work not yet committed to github
+* Analogue input - done
+* UART control - done
 * Power management (sleep modes) - not started
  * Off
  * Deep sleep
@@ -26,10 +26,12 @@ The plan is to have all hardware elements of the ESP8266 accessible via this lib
  * Watchdog
 * EEPROM access - not started
 * Serial interfaces
- * UART - in progress
+ * UART - done
  * SDIO - not started
  * SPI - not started
  * I2C - not started
+ * I2S - not started
+* Secure Digital (SD) - not started
 * Real Time Clock - not started
 
 The roadmap is a list of elements that I discover and think should be implemented. The rate at which these get implemented is dependent on availability of effort, requirement in projects and enthusiasm. The elements that I am currently working on for current or pending projects are:
