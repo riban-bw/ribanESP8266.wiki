@@ -14,6 +14,8 @@ The header files have javadoc style documentation describing each function. This
 
 [General Purpose Interface (GPI)](GPI Documentation)
 
+[Analogue to Digital Converter (ADC)](ADC Documentation)
+
 [Universal Asynchronous Receive Transmit (UART)](UART Documentation)
 
 [Hardware register manipulation and miscellaneous functions](ESP Documentation)
