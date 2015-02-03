@@ -1,4 +1,4 @@
-Some examples on using the ribanEsp8266 library.
+Some examples of using the ribanEsp8266 library.
 
 # Configure GPI pins
 
@@ -39,3 +39,38 @@ uint32_t nValue;
 for(nValue = 1024, nValue == 0; --nValue)
     gpiSetPwmPeriod(nValue);
 ```
+
+#Configure GPI interrupt
+
+```
+//Event handler function for GPI interrupt events - call it whatever you want
+void onGpiInterrupt()
+{
+  //Check which GPI interrupts have triggered
+  uint32_t nMask = gpiGetTriggeredInterrupts();
+  //Iterate through each pin 0 - 15
+  uint8_t nPin;
+  for(nPin = 0; nPin < 16; ++nPin)
+  {
+    //Check if this pin has triggered interrupt
+    if((nMask & BIT(nPin)) == BIT(nPin))
+    {
+      //Add code to run on interrupt of this pin...
+      printf("Interrupt on pin %d\n", nPin);
+      //Acknowledge interrupt to allow it to retrigger
+      gpiAckIntr(nPin);
+    }
+  }
+}
+
+...
+//Enter this code in your initialisation or appropriate place
+
+//Set the event handler for GPI interrupt events
+gpiSetInterrupthandler(onGpiInterrupt);
+//Configure GPI pin 14 as an input with pull-up resistor to ensure it is normally high
+gpiSetMode(14, GPI_MODE_INPUT);
+//Configure GPI pin 14 to trigger interrupt on negative edge, i.e. when level goes from high to low
+gpiSetInterrupt(g_nPin, GPI_INTR_NEGEDGE);
+```
+
