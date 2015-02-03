@@ -83,6 +83,10 @@ Set a range of bits within a register
 This function takes a value, shifts it by a specified number of bits and sets that range within a register
 
 
+**TODO**
+
+setRegBitsShifted is implemented to use the Espressif method of defining register content. Will not be required when bitmaps are defined for each register.
+
 ***
 **`uint32_t getRegBitsShifted(uint32_t nRegister, uint32_t nMask, uint8_t nShift);
 `**
@@ -127,7 +131,7 @@ Enable interrupts
 
 **Parameters**
 
->**nType** The interrupt type to enable
+>**nType** The interrupt type to enable (see INTR_TYPE)
 
 
 ***

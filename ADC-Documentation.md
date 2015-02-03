@@ -1,4 +1,4 @@
-**`#define adcRead(i) system_adc_read(i)
+**`#define adcRead system_adc_read
 `**
 
 Get the analogue input value

@@ -11,6 +11,9 @@ Configure the mode of a GPI pin
 >**nMode** Mode to set (see GPI_MODE_TYPE)
 
 
+GPI16 only supports GPI_MODE_INPUT and GPI_MODE_OUTPUT
+
+
 **TODO**
 
 GPI_MODE_INPUT_PULLDOWN does not work. Reported to Espressif on github issue #16
@@ -24,14 +27,15 @@ Set the interrupt type for a GPI pin
 
 **Parameters**
 
->**nPin** GPI pin to configure
+>**nPin** GPI pin to configure (0 - 15)
 
 >**nType** Interrupt type (see GPI_INT_TYPE)
 
 
-**TODO**
+This function also enables GPI interrupts globally (see enableInterrupts)
 
-Should gpiSetInterrupt be renamed to avoid ambiguity with configuring the overall interrupt mechanism and handlers?
+Interrupts are not supported on GPI 16
+
 
 ***
 **`bool gpiRead(uint8_t nPin);
@@ -125,11 +129,13 @@ Register an event handler for GPI interrupts
 
 Each interrupt must be acknowledged by calling gpiAckInt. No further events will be generated until this is done.
 
-Handler accepts one argument: uint32_t which is a bitwise mask of pending GPI interrupts (one bit per pin)
+Handler function has no parameters: void onGpiInt(); Use gpiGetTriggeredInterrupts to identify which interrupts have triggered.
+
+Call gpiAckInt to acknowledge interrupts
 
 
 ***
-**`void gpiAckInt(uint8_t nPin);
+**`void gpiAckIntr(uint8_t nPin);
 `**
 
 Acknowledge interrupt
@@ -144,15 +150,15 @@ Must call this function after a GPI interrupt before further GPI interrupts will
 
 
 ***
-**`uint32_t gpiGetPendingInterrupts();
+**`uint32_t gpiGetTriggeredInterrupts();
 `**
 
-Gets pending GPI interrupts
+Gets triggered GPI interrupts
 
 
 **Returns**
 
-><i>uint32_t</i> Bitwise mask of pending GPI interrupts
+><i>uint32_t</i> Bitwise mask of pending GPI interrupts (pins 0 - 15)
 
 
 ***
@@ -183,23 +189,7 @@ Disable wake-up on a GPI interrupt
 
 
 ***
-**`void gpiSetPwm(uint8_t nPin, uint16_t nFreq, uint8_t nWidth);
-`**
-
-Set the PWM output value
-
-
-**Parameters**
-
->**nPin** Index of GPI pin
-
->**nFreq** PWM frequency
-
->**nWidth** PWM width
-
-
-***
-**`void gpiSetPwmPeriod(uint8_t nPeriod);
+**`void gpiSetPwmPeriod(uint8_t nPin, uint8_t nPeriod);
 `**
 
 Set the PWM period
@@ -207,7 +197,23 @@ Set the PWM period
 
 **Parameters**
 
+>**nPin** GPI pin
+
 >**nPeriod** Period of PWM
+
+
+***
+**`void gpiEnablePwm();
+`**
+
+Global enable of PWM
+
+
+***
+**`void gpiDisablePwm();
+`**
+
+Global disable of PWM
 
 
 ***
