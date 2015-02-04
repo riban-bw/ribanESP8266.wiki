@@ -1,4 +1,4 @@
-**`#define adcRead system_adc_read
+**`uint32_t adcRead();
 `**
 
 Get the analogue input value
