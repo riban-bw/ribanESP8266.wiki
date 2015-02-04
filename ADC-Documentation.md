@@ -6,7 +6,7 @@ Get the analogue input value
 
 **Returns**
 
-><i>uint32_t</i> Analogue value 0 - 1024 (0V - 3.3V)
+><i>uint32_t</i> Analogue value 0 - 1024 (0V - 1V)
 
 
 ***
