@@ -189,7 +189,7 @@ Disable wake-up on a GPI interrupt
 
 
 ***
-**`void gpiSetPwmPeriod(uint8_t nPin, uint8_t nPeriod);
+**`void gpiSetPwmPeriod(uint8_t nPeriod);
 `**
 
 Set the PWM period
@@ -197,9 +197,19 @@ Set the PWM period
 
 **Parameters**
 
->**nPin** GPI pin
-
 >**nPeriod** Period of PWM
+
+
+***
+**`void gpiWritePwm(uint8_t nValue);
+`**
+
+Write the value of the sigma delta PWM
+
+
+**Parameters**
+
+>**nValue** PWM intensity
 
 
 ***
