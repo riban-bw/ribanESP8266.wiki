@@ -31,13 +31,13 @@ gpiWrite(13, true);
 gpiWrite(14, false);
 ```
 
-#Set the PWM value of an output
+#Set the PWM value
 
 ```
-//Fade output 15 from full scale value to zero
+//Fade PWM from full scale value to zero
 uint32_t nValue;
-for(nValue = 1024, nValue == 0; --nValue)
-    gpiSetPwmPeriod(nValue);
+for(nValue = 255, nValue == 0; --nValue)
+    gpiWritePwmnValue);
 ```
 
 #Configure GPI interrupt
