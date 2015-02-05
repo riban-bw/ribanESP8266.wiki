@@ -147,3 +147,15 @@ Disable interrupts
 
 
 ***
+**`void usleep(uint16_t nDelay);
+`**
+
+Delay processing
+
+
+**Parameters**
+
+>**nDelay** Quantity of microseconds to delay
+
+
+***
