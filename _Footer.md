@@ -1,2 +1,2 @@
-| [wiki home](Home)  |  [code](https://github.com/riban-bw/ribanESP8266)  |  [riban](riban.co.uk)  |  ribanESP8266 simplified library |
+| [wiki home](Home)  |  [code](https://github.com/riban-bw/ribanESP8266)  |  [riban](http://riban.co.uk)  |  ribanESP8266 simplified library |
 |:------------------:|:----------------------------------------------------:|:---------------------:|:--:|
